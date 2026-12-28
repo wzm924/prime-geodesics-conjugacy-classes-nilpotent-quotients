@@ -1,0 +1,16 @@
+# Prime geodesics in conjugacy classes of nilpotent quotients
+
+> The growth of each conjugacy class determines the rational power and logarithmic factor in the leading asymptotic for prime geodesics in a nilpotent quotient.
+
+Ziming Wang · Preprint · 28 Dec 2026
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/prime-geodesics-conjugacy-classes-nilpotent-quotients/)
+- [Full text PDF](https://wzm924.github.io/prime-geodesics-conjugacy-classes-nilpotent-quotients/main.pdf)
+- [LaTeX source](https://wzm924.github.io/prime-geodesics-conjugacy-classes-nilpotent-quotients/main.tex)
+- [BibTeX](https://wzm924.github.io/prime-geodesics-conjugacy-classes-nilpotent-quotients/citation.bib)
+- [Citation file](https://wzm924.github.io/prime-geodesics-conjugacy-classes-nilpotent-quotients/CITATION.cff)
+- [DOI 10.5281/zenodo.25706039](https://doi.org/10.5281/zenodo.25706039)
+- [Research summary](https://wzm924.github.io/prime-geodesics-conjugacy-classes-nilpotent-quotients/paper.md)
+- [Repository](https://github.com/wzm924/prime-geodesics-conjugacy-classes-nilpotent-quotients)

@@ -1,0 +1,1654 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,txfonts,indentfirst,needspace}
+\usepackage[a4paper,textwidth=15cm,textheight=23.2cm,headheight=15pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{RGB}{17,67,122}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,hyperfootnotes=false,linktoc=all,pdfauthor={Ziming Wang},
+pdftitle={Prime geodesics in conjugacy classes of nilpotent quotients}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[RE]{\normalfont\footnotesize\scshape Ziming Wang}
+\fancyhead[LO]{\normalfont\footnotesize\scshape Prime geodesics in nilpotent quotients}
+\fancyhead[LE,RO]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Del}{\Delta}
+\newcommand{\wt}[1]{|#1|_*}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[2]\raggedbottom\emergencystretch=1em
+\title{\bfseries Prime geodesics in conjugacy classes\\of nilpotent quotients}
+\makeatletter
+\renewcommand{\@maketitle}{%
+\begin{center}
+\begin{minipage}{14cm}\centering
+{\Large\bfseries\@title\par}
+\end{minipage}\par
+\medskip
+{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+\end{center}}
+\makeatother
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begingroup
+\renewcommand*\thefootnote{}
+\footnotetext{2020 \textit{Mathematics Subject Classification}. Primary 37C35.
+Secondary 37D40, 20F18, 53C22, 60F05.\newline
+\textit{Key words and phrases.} Prime geodesics, nilpotent quotients, conjugacy classes, local limits.}
+
+\endgroup
+\begin{abstract}
+We count oriented prime geodesics on a closed negatively curved manifold whose images
+in a finitely generated nilpotent quotient lie in a fixed conjugacy class. This gives
+the leading term in the nilpotent case of Katsuda's Problem~5 \cite{K18}. In addition
+to the usual prime geodesic term, the asymptotic contains a rational power of the
+length cutoff and a nonnegative integral power of its logarithm. We determine these
+exponents from the growth of the individual class. The denominators of the powers
+and the logarithmic orders are both unbounded among examples. The leading coefficient
+involves a horizontal diffusion density integrated against a scaling limit of the class.
+
+\end{abstract}
+\begingroup
+\fontsize{9pt}{10.4pt}\selectfont
+\makeatletter
+\renewcommand*\l@section[2]{\vskip .23em\relax
+\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\tableofcontents
+\endgroup
+
+\section{Introduction}
+
+\subsection{Background and motivation}
+
+Let $M$ be a closed connected smooth Riemannian manifold of
+dimension at least two with strictly negative sectional curvature.
+Let $h$ denote the topological entropy of its unit speed geodesic flow.
+Fix a surjection $\Phi:\pi_1(M)\to N$ onto a finitely generated
+nilpotent group. We allow torsion in $N$.
+For a conjugacy class $C$ of $N$ let
+$$
+\pi(T,C)=\#\{P:\ L(P)\le T,\ \Phi([P])=C\},
+$$
+where $P$ ranges over oriented primitive closed geodesics,
+$L(P)$ is its length and $[P]$ is its free homotopy class viewed
+as a conjugacy class in $\pi_1(M)$. We count no choice of origin
+on $P$. Surjectivity ensures that the image of a class is a class.
+
+Katsuda \cite[Problem~5]{K18} asked for this asymptotic for general
+finitely generated discrete quotients. His Conjecture~8 concerns
+central elements of nilpotent quotients. Write $d$ for the polynomial
+growth degree of $N$, so that a word ball of radius $R\ge1$ has
+cardinality comparable to $R^d$. The exponent printed in
+\cite[Conjecture~8]{K18} is $1+d$. The Heisenberg example on the
+same page has $d=4$ and exponent $3$, in agreement with the exponent
+$1+d/2$ in \cite[Conjecture~1.5]{K21}. We determine the leading term
+for the full nilpotent range, including noncentral classes.
+The all-orders expansion proposed in \cite{K21,K25} is a separate question.
+
+For abelian quotients the problem is related to counting in homology
+classes. See Phillips and Sarnak \cite{PS}, Katsuda and Sunada \cite[Theorem~1]{KS}
+and the local limit theorem of Sharp \cite{Sharp}. The nonabelian
+problem carries two additional features. Products of successive labels
+record their order, and an individual conjugacy class can now contain
+infinitely many lattice points. Counting the number of classes meeting
+a word ball, as in the conjugacy growth problem \cite{Evetts}, is
+different from counting points of one fixed class in that ball.
+For the latter problem Parkkonen and Paulin
+\cite[Section~2]{PaP} give quadratic growth for noncentral classes
+in Heisenberg groups. Dermenjian and Evetts
+\cite[Theorem~3.8]{DE} prove polynomial growth up to comparison
+for virtually abelian groups. Our measure limit for nilpotent groups
+describes the distribution in expanding boxes in graded coordinates.
+
+Katsuda \cite[Remark~1.10]{K25} discusses a gap in an earlier
+announcement. His recent work \cite[Theorem~1.6]{K26} gives an
+expansion for fixed central classes of torsion-free nilpotent quotients
+of compact hyperbolic surfaces. We allow variable negative curvature
+and all fixed classes, and give the first term. Section~\ref{sec:examples}
+also computes the arithmetic dependence of the leading coefficient
+on a noncentral class in the integer Heisenberg group. In this example
+the relative frequencies follow already from abelian counting on a finite
+cover. We give this deduction alongside the calculation by orbit measures.
+The general question is how to sum a local distribution over an infinite class
+when no such abelian reduction is available.
+
+\subsection{Main results}
+
+Let $F$ be the finite torsion subgroup of $N$ and set $\Lambda=N/F$.
+We use the real Mal'cev completion $G$ of $\Lambda$. In the Lie
+algebra $\g$ of $G$ choose complements $V_j$ for the lower central
+series, so that $\g_j=V_j\oplus\g_{j+1}$, $\g_1=\g$ and
+$\g_{j+1}=[\g,\g_j]$. Use exponential coordinates.
+The dilations $\Del_r(x_j)_j=(r^j x_j)_j$ define the associated
+graded group $G_\infty$ as in Section~\ref{sec:scaling}.
+We use the Lebesgue measure for which the lattice in the original
+group has covolume one. Write $\bar n$ for the image of $n\in N$
+in $\Lambda$ and $x_R(n)=\Del_{1/R}\log\bar n$.
+For finite $N$ the graded group is a point with mass one and $d=0$.
+
+\begin{theorem}\label{thm:class}
+For every conjugacy class $C$ of $N$ there are a rational number
+$\alpha\ge0$, an integer $b\ge0$ and a nonzero positive Radon
+measure $\sigma_C$ on $G_\infty$ such that
+\begin{equation}\label{eq:class}
+\frac{1}{R^\alpha(\log R)^b}\sum_{n\in C}\delta_{x_R(n)}
+\ \longrightarrow\ \sigma_C
+\quad(R\to\infty)
+\end{equation}
+vaguely. We have $\sigma_C(\Del_a E)=a^\alpha\sigma_C(E)$ for
+$a>0$ and Borel $E$. A finite class has $\alpha=b=0$ and
+$\sigma_C=|C|\delta_0$. For an infinite class,
+$0<\alpha\le d-\dim V_1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+There is a continuous probability density $q$ on $G_\infty$, common
+to all the classes, with $q(0)>0$ and rapid decay, such that
+\begin{equation}\label{eq:count}
+\pi(T,C)\sim \frac{e^{hT}}{hT}
+T^{-(d-\alpha)/2}(\log\sqrt T)^b
+\frac{1}{|F|}\int_{G_\infty}q(x)\,d\sigma_C(x).
+\end{equation}
+Here $C$ is fixed and the integral is strictly positive.
+The density is that of the horizontal diffusion described in
+Section~\ref{sec:diffusion}.
+\end{theorem}
+
+For a central element $z$ the integral equals $q(0)$, and
+\eqref{eq:count} gives $q(0)e^{hT}/(h|F|T^{1+d/2})$.
+When $N$ is finite it gives the factor $|C|/|N|$ in the prime
+geodesic theorem. For infinite $N$ the theorem also gives a
+uniform absolute approximation for moving central elements,
+stated in Corollary~\ref{cor:center}.
+
+The exponent in \eqref{eq:count} can behave quite differently
+on infinite classes. In Section~\ref{sec:examples} we construct
+a group of step three and growth degree ten for which a single
+class has $\alpha=3$ and $b=1$. Thus its count is asymptotic to
+a positive multiple of $e^{hT}T^{-9/2}\log T$. We also construct
+examples with arbitrarily large $b$ and examples in which the
+reduced denominator of $1+(d-\alpha)/2$ is arbitrarily large.
+All these quotients occur already for closed hyperbolic surfaces.
+
+\subsection{Organization}
+
+In Section~\ref{sec:scaling} we prove \eqref{eq:class}. The continuous orbit of a unipotent
+action admits polynomial coordinates. Integration of globally subanalytic
+functions and their logarithms \cite{CM} gives a power and a logarithm
+for its volume. To pass to a single discrete class we tile a quotient
+by the lattice in the centralizer. Conjugation by a bounded element
+moves a rescaled point by a quantity tending uniformly to zero on
+compact sets.
+
+The transfer and diffusion arguments share material with our
+companion draft \emph{Local mixing of frame flows
+on nilpotent covers}. We give the proofs here for the geodesic
+coding, including torsion.
+Section~\ref{sec:transfer} excludes nonzero time frequencies by reversing closed geodesics.
+At frequency zero a block inverse reduces the transfer operator to
+a matrix whose numerical range is controlled by graph energy.
+In Section~\ref{sec:renewal} we take normalized traces on finite quotients,
+passing to the group
+limit before taking the time limit. This gives first differences
+for a smoothed renewal kernel. A diffusion limit identifies the
+profile. To sum over a whole class we prove weighted tail estimates
+by splitting a word at half the elapsed time. Section~\ref{sec:counting} pairs symbolic and geometric orbits outside
+an exponentially smaller family, preserving the conjugacy class of each label.
+Section~\ref{sec:examples} computes individual constants and constructs the
+examples with unbounded logarithmic orders and denominators.
+
+\subsection{Notation}
+
+We use the following conventions.
+\begin{itemize}
+\item $f\sim g$ means $f/g\to1$. We write $f\ll g$ or $f=O(g)$ for
+$|f|\le Cg$, and $f\asymp g$ for two-sided bounds on nonnegative quantities.
+Constants may depend on the manifold, the quotient map and the chosen coding.
+In the local estimates they are independent of the group element and of the
+auxiliary finite quotients.
+\item We write $Z(N)$ for the center of $N$, $\delta_x$ for unit mass at $x$
+and $\unit_A$ for the indicator of a set $A$. Group identity elements are denoted
+by $1$ in multiplicative notation and by $0$ in exponential coordinates.
+\end{itemize}
+
+\section{The size of one conjugacy class}\label{sec:scaling}
+
+\subsection{Graded coordinates}
+
+We recall some facts about nilpotent groups \cite{BLD,VL}.
+The torsion elements of a finitely generated nilpotent group form
+a finite normal subgroup. The quotient $\Lambda$ embeds as a
+uniform lattice in a simply connected nilpotent Lie group $G$.
+The exponential map is a diffeomorphism. We identify the group
+with its Lie algebra in these coordinates, denoting the product by $*$.
+If $\g_{s+1}=0$, define
+$$
+x *_r y=\Del_r(\Del_{1/r}x * \Del_{1/r}y),\quad
+\wt{x}=\max_{1\le i\le s}\|x_i\|_\infty^{1/i}
+$$
+in fixed linear coordinates on the layers. We only use these
+expressions in positive dimension, taking the zero group separately.
+Each monomial in the $i$th component of the
+Baker--Campbell--Hausdorff formula has weight at most $i$.
+Consequently $*_r$ depends polynomially on $r$ and extends at zero
+to the law $*_0$ of the graded group $G_\infty$.
+The inverse for every law is $-x$. Lebesgue measure is Haar by
+triangularity. The first layer generates the graded Lie algebra.
+
+Fix a nonempty finite symmetric generating set $S$ of $N$,
+using $\{1\}$ for the trivial group. Write
+$|n|_S$ for word length. We will use
+\begin{align}
+1+|n|_S&\asymp 1+\wt{\log\bar n},\label{eq:length}\\
+R^{-d}\sum_{n\in N}\delta_{x_R(n)}&\longrightarrow |F|\,dx,
+\quad d=\sum_{i=1}^s i\dim V_i .\label{eq:volume}
+\end{align}
+Here the basis in the definition of $\wt{\cdot}$ need not normalize
+the measure $dx$. We give the details that relate the two scales.
+Passing to $\Lambda$ changes the length by a bounded amount, since
+one can lift a shortest word and correct the result by an element of
+$F$. A word of length $k$ has $i$th coordinate $O((1+k)^i)$,
+by induction on the layers. Each step adds a polynomial of weight
+at most $i-1$ in the previous coordinates.
+
+For the other direction the first-layer images of the generators span
+$V_1$, since a real homomorphism vanishing on a uniform lattice is zero.
+The one-parameter groups in those directions generate a dense subgroup
+of $G_\infty$, as the Lie algebra of its closure contains $V_1$.
+By compactness there are finitely many products $w$ of such elements
+so that for every $\wt{x}=1$ one of them has
+$\wt{(-w)*_0 x}<1/4$. Replace a time $t$ on a generator direction
+by the power $\lfloor Rt\rfloor$ of the corresponding generator.
+The scaled products converge to the chosen products, since $*_{1/R}$
+converges on compact sets. Thus when $R=\wt{\log\bar n}$ is large
+we may remove on the left a word of length $O(R)$ and reduce the
+size to at most $R/2$. Summing the lengths gives \eqref{eq:length}.
+A bounded fundamental domain for $\Lambda$ has translates which
+after dilation by $1/R$ have volume $R^{-\sum i\dim V_i}$ and
+diameter $O(1/R)$ on compact sets. Indeed a scaled translate
+is a product in the law $*_{1/R}$, and any tile meeting a compact set
+has its center in a fixed larger compact set. Riemann summation and
+the $|F|$ lifts of each lattice point give \eqref{eq:volume}.
+Together these estimates identify the word growth degree.
+
+\subsection{Polynomial coordinates on the orbit}
+
+Projection maps $C$ onto a conjugacy class $\bar C$ in $\Lambda$.
+All fibers of this map have the same size $m_C$, between one and $|F|$,
+since conjugation by a lift gives bijections of the fibers.
+A finite class in $\Lambda$ is a singleton. Indeed, if $a$ does not
+commute with $u$, the logarithm of $u^{-j}a u^j$ is a nonconstant
+polynomial in $j$. This proves Theorem~\ref{thm:class} for finite
+classes, so suppose $\bar C$ is infinite.
+
+Choose $a\in\bar C$, write $X=\log a$, and let $H$ be the centralizer
+of $a$ in $G$. Then $H=\exp(\ker\ad X)$ since for a nilpotent
+endomorphism $A$, $\ker(e^A-I)=\ker A$.
+Consider the orbit map
+$$
+\Psi:H\backslash G\longrightarrow\g,\quad
+Hg\longmapsto\Ad(g^{-1})X .
+$$
+
+\begin{lemma}\label{lem:coordinates}
+The space $H\backslash G$ admits global real coordinates in which
+invariant measure is a constant multiple of Lebesgue measure and
+$\Psi$ is polynomial with a polynomial left inverse.
+\end{lemma}
+
+\begin{proof}
+Define
+$$
+\hh_j=\{Y\in\g:[Y,X]\in\g_j\},\quad
+\hh_2=\g,\quad \hh_{s+1}=\operatorname{Lie} H .
+$$
+Jacobi's identity gives $[\hh_j,\hh_j]\subseteq\hh_{j+1}$, so that
+$\hh_{j+1}$ is an ideal in $\hh_j$. Choose linear complements
+$\hh_j=\hh_{j+1}\oplus W_j$. Factoring successively through the
+vector group quotients gives the unique representative
+$$
+Hg=H\exp(Y_s)\cdots\exp(Y_2),\quad Y_j\in W_j .
+$$
+All groups in this chain are unimodular. Applying the quotient
+integration formula at each step gives constant density in the $Y_j$.
+
+The map is the polynomial
+$e^{-\ad Y_2}\cdots e^{-\ad Y_s}X$.
+Its difference from $X$ modulo $\g_3$ is $[X,Y_2]$.
+The linear map $W_j\to\g_j/\g_{j+1}$ given by $Y\mapsto[X,Y]$
+is injective. After recovering $Y_2$ by a fixed linear left inverse,
+apply $e^{\ad Y_2}$ to the output and read the next difference
+modulo $\g_4$. Repetition recovers all the $Y_j$ polynomially.
+\end{proof}
+
+\subsection{The volume law and the discrete limit}
+
+The group $H_\Lambda=H\cap\Lambda$ is a uniform lattice in $H$.
+In fact choose a bounded measurable fundamental domain $B$ for the
+left action of $\Lambda$ on $G$. If $h_0=u z\in H$ with $u\in\Lambda$
+and $z\in B$, then $u^{-1}a u=z a z^{-1}$ ranges over a bounded subset
+of the lattice, hence a finite set. Only finitely many cosets
+$H_\Lambda u$ occur. This gives cocompactness.
+Normalize Haar measure of $H$ to give $H_\Lambda$ covolume one and
+use the quotient measure $\omega$ on $H\backslash G$.
+Let $\mu=\Psi_*\omega$ and write
+$$
+V(R)=\mu\{x:\wt{x}\le R\}.
+$$
+
+\begin{lemma}\label{lem:volume}
+For some $c>0$, $\alpha\in\mathbb Q_{>0}$ and integer $b\ge0$,
+$$
+V(R)\sim c R^\alpha(\log R)^b .
+$$
+For each bounded coordinate box $B'$ the ratio
+$\mu(\Del_R B')/V(R)$ has a limit.
+\end{lemma}
+
+\begin{proof}
+In the coordinates of Lemma~\ref{lem:coordinates},
+$\Del_{1/R}\Psi(Y)\in B'$ is a semialgebraic condition for $R>1$.
+The sections are bounded by the polynomial left inverse.
+Apply the stability under integration of constructible functions
+of Cluckers and Miller \cite[Theorem~1.3]{CM} to the indicator.
+Thus the integral is a finite sum of products of globally subanalytic
+functions and logarithms of positive globally subanalytic functions.
+
+On a final interval each nonzero subanalytic factor has a convergent
+Puiseux expansion at infinity. Indeed the one-variable case of
+subanalytic preparation \cite[Theorem~2.4, Remark~2.5 and Lemma~2.6]{CM}
+gives a rational power times an analytic unit in bounded rational
+powers of $R$, with center zero. Taking out the leading power before
+taking a logarithm shows that each integral is eventually zero or has
+a leading term $c' R^{\alpha'}(\log R)^{b'}$ with $c'>0$,
+$\alpha'$ rational and $b'$ a nonnegative integer. To see this after
+cancellation, use a common denominator in the finitely many series,
+choose the first nonzero power, and then the largest logarithmic
+power there.
+
+The unit box has positive volume for large $R$.
+If $e=\dim(H\backslash G)>0$ and the polynomial degree of $\Psi$
+is at most $L$, the preimage of the expanding unit box contains
+a ball of radius $c''R^{1/L}$ for all large $R$. Hence $\alpha>0$.
+Every fixed box $B'$ is contained in a fixed dilation of the unit
+box. The ratio in the lemma is therefore bounded and has a limit
+by the two leading terms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+The box limits give convergence of the rescaled real orbit measures
+on step functions supported in a fixed box. Use half-open boxes to
+form disjoint partitions. Uniform approximation on compact sets and
+the local mass bound from Lemma~\ref{lem:volume} give vague convergence
+to a positive Radon measure. A nonnegative compactly supported
+continuous function equal to one on the unit box gives a nonzero
+limit.
+
+To compare with the discrete class, tile $H_\Lambda\backslash G$
+by $H_\Lambda uB$ for $H_\Lambda u\in H_\Lambda\backslash\Lambda$.
+Every tile has mass one. Integrating a function pulled back from
+$H\backslash G$ gives its integral against $\omega$ since the fiber
+$H_\Lambda\backslash H$ has volume one. For $z\in B$,
+$$
+\Del_{1/R}\log((uz)^{-1}a(uz))=
+(-\Del_{1/R}\log z)*_{1/R}
+(\Del_{1/R}\log(u^{-1}a u))*_{1/R}\Del_{1/R}\log z .
+$$
+If either the scaled conjugate at $uz$ or the one at $u$ lies in a
+given compact set, the other lies in a fixed larger compact set and
+the two differ in Euclidean norm by $O(1/R)$. The tiles that can
+contribute to a fixed compactly supported test therefore have total
+mass at most $V(C_0R)$ for a fixed $C_0$. Uniform continuity gives an
+error $o(V(R))$ on replacing integration by the sum at tile centers.
+The centers index the elements of $\bar C$ without repetitions.
+Let $\sigma$ denote the vague limit of the real orbit measures normalized by
+$V(R)$. Since $V(R)/(R^\alpha(\log R)^b)\to c$, the discrete limit in
+\eqref{eq:class} is $\sigma_C=m_C c\,\sigma$. For a fixed $a>0$ the identity
+$x_{aR}(n)=\Del_{1/a}x_R(n)$ and $\log(aR)/\log R\to1$ give
+$(\Del_{1/a})_*\sigma_C=a^\alpha\sigma_C$. This proves homogeneity.
+
+Finally the first coordinate of $\log\bar n$ is fixed throughout
+$\bar C$. The disjoint lattice translates $\bar nB$ for points in
+the box of radius $R$ have first-layer projection of bounded diameter.
+The projection onto $V_j$ for $j>1$ has diameter $O(R^j)$ by the
+product polynomial. The total volume is $O(R^{d-\dim V_1})$,
+which proves the remaining bound.
+\end{proof}
+
+\section{Coding and the transfer estimate}\label{sec:transfer}
+
+\subsection{Geodesics and group labels}
+
+Use a Bowen--Ratner Markov coding of the geodesic flow
+\cite{Bow,DS}. We specify the facts we use, as in
+\cite[Proposition~6.2 and Section~7]{DS}. The correction \cite{DScorr}
+concerns the estimates in Sections~5 and~9 of that paper. Here we need
+only the symbolic model and its lifting to covers. There is a mixing
+two-sided shift of finite type $\Sigma$, a strictly positive
+H\"older roof $r$ and a bounded-to-one semiconjugacy from the
+suspension onto $T^1M$. It gives an isomorphism for the measures of
+maximal entropy. There are points with unique preimage. This last
+fact follows also by lifting the measure of maximal entropy with
+uniform conditional probabilities on the finite fibers. The lift
+is invariant and has maximal entropy, since the suspension and the
+flow have the same entropy. By uniqueness and the measure isomorphism
+these conditional measures are point masses almost everywhere.
+The finite-fiber conditional probabilities are measurable, for
+instance by Borel enumeration of the fibers.
+
+The coding lifts to the cover associated to $\Phi$.
+Indeed $T^1M\to M$ induces a surjection on fundamental groups because
+the sphere fiber is connected. Choose local lifts on the small
+rectangles. With left deck translations a return in sheet $n$ enters
+sheet $n c(y)$, where $c$ is a locally constant function of the code
+$y$. By higher block recoding we may assume it depends on just one
+edge. A periodic code records the product in chronological order.
+We take the convention for $\Phi$ in which the terminal lift of a
+loop is its initial lift acted on by the corresponding left deck
+element. Changing the initial lift conjugates the label.
+
+We can take $r$ to depend only on the future, as in \cite{PP}.
+For each initial symbol choose a past and attach it to the future
+of $y$ to obtain $y^\sharp$. The sum
+$B(y)=\sum_{j\ge0}(r(\sigma^j y)-r(\sigma^j y^\sharp))$
+is H\"older by geometric summation, splitting at half the common window.
+Then $r-B+B\circ\sigma$ depends only on the future. Take the average
+of sufficiently many successive iterates to restore strict positivity,
+since the original roof was bounded below and $B$ is bounded.
+Both changes are by H\"older coboundaries. Shifting the sections along
+the lifted flow realizes the suspension conjugacy with the same labels.
+Write $0<r_-\le r\le r_+$ for the bounds of the new roof.
+
+Let $X$ be the future shift and $\nu$ both the Gibbs probability
+of $-hr$ and its future marginal. By the suspension pressure formula
+and the scalar Ruelle theorem \cite{PP} the pressure is zero and
+there are transition probabilities
+$$
+p(y)=e^{-h r(y)}H(y)/H(\sigma y),\quad
+P_0 f(x)=\sum_{\sigma y=x}p(y)f(y),\quad P_0^*\nu=\nu ,
+$$
+where $H$ is strictly positive. The probabilities are bounded below
+on allowed branches. We use a metric $\theta^j$, $0<\theta<1$,
+where $j$ is common prefix length, chosen so that $p,H,r$ are Lipschitz.
+On mean-zero Lipschitz functions $P_0$ has spectral radius less than
+one. Let $\ell=\nu(r)$. On $0\le u<r(y)$ the measure $\nu(dy)\,du/\ell$
+projects to the Bowen--Margulis probability. Write
+$r_j=\sum_{i=0}^{j-1}r\circ\sigma^i$ and
+$c_j(y)=c(y)\cdots c(\sigma^{j-1}y)$, with empty sum and product for
+$j=0$. Write $p_j$ for the analogous product.
+
+\begin{lemma}\label{lem:labels}
+The labels of directed loops at each state generate $N$, and
+$\nu(\chi(c))=0$ for every homomorphism $\chi:N\to\R$.
+\end{lemma}
+
+\begin{proof}
+If a subgroup of a nilpotent group surjects onto its abelianization,
+it is the whole group. Indeed lifts of generators of the abelianization
+generate the successive lower central quotients by iterated commutators.
+Replacing a lift by an element equal to it modulo the commutator
+subgroup leaves the corresponding layer unchanged. Thus if the loop
+subgroup at some state were proper, it would have proper image in
+a finite quotient, by separation in the finitely generated abelianization.
+Choose paths from that state to each state $i$, with labels $b_i$.
+For an edge $i\to k$, $b_i c_{ik} b_k^{-1}$ belongs to the loop
+subgroup, by appending a common return path. In the finite quotient,
+membership of $n b_i^{-1}$ in its image would therefore give a
+nontrivial invariant event on the lifted suspension.
+The coding is one-to-one almost everywhere on the base and hence on
+the finite lift. The projected uniform lift is the Bowen--Margulis
+probability on the connected finite cover, by uniqueness of maximal
+entropy and invariance of entropy under finite covers. This measure
+is mixing, a contradiction. We use here and below mixing and
+nonarithmeticity of the length spectrum on closed negatively curved
+manifolds, as recalled in \cite[Theorem~1 and the discussion following
+it]{Bab}.
+
+For centering, lift the current rectangle and height on the full
+measure core. The resulting measurable section $j$ has relatively
+compact image. Let $\varphi_t$ denote the flow and write
+$\varphi_t j(x)=C_t(x)j(\varphi_t x)$. The direction flip $\iota$
+lifts to the cover, commutes with deck transformations and preserves
+the base measure by uniqueness of maximal entropy. If
+$\iota j(x)=k(x)j(\iota x)$, then $k$ takes only finitely many values and
+$$
+C_t(\iota\varphi_t x)=k(\varphi_t x)^{-1}C_t(x)^{-1}k(x).
+$$
+Integration after applying $\chi$ gives mean zero. For $0<t<r_-$,
+there is at most one crossing, so the mean is $t\nu(\chi(c))/\ell$.
+\end{proof}
+
+\subsection{Uniformity away from zero}
+
+For any finite quotient $Q$ of $N$ let $V=\ell^2(Q)$ with counting
+measure and $U_g e_n=e_{ng}$, so $U_{ab}=U_bU_a$. For complex $z$
+consider
+\begin{equation}\label{eq:L}
+L_z f(x)=\sum_{\sigma y=x} p(y)e^{-zr(y)}U_{c(y)}f(y)
+\end{equation}
+on the space $\mathcal B$ of Lipschitz $V$-valued functions on $X$.
+We use the supremum norm plus the Lipschitz seminorm $[f]$.
+All operator bounds below are uniform in $Q$, with the base,
+coding and the map to $N$ fixed.
+
+For $b$ in any bounded real interval we have
+\begin{equation}\label{eq:ly}
+\|L_{ib}^j f\|_\infty\le\|f\|_\infty,\quad
+[L_{ib}^j f]\le\theta^j[f]+C\|f\|_\infty .
+\end{equation}
+Pairing branches over two tails in one state, the labels agree, and
+the differences of $\log p_j,r_j$ are bounded by geometric summation.
+Different states are separated. This proves \eqref{eq:ly}.
+For each $Q$, replacement by values at representatives of length $k$
+cylinders has finite rank. The supremum error is at most $\theta^k[f]$
+and its seminorm at most $2[f]$. Thus for large $j,k$ the $j$th
+power in \eqref{eq:ly} differs from a finite rank operator by an
+operator of norm less than one. It follows that $I-L_{ib}$ is
+Fredholm of index zero, by deformation along $I-uL_{ib}$, $0\le u\le1$.
+
+\begin{lemma}\label{lem:frequency}
+On each compact subset of the imaginary axis avoiding zero,
+$I-L_z$ has a uniformly bounded inverse, also in a fixed neighborhood
+of that subset.
+\end{lemma}
+
+\begin{proof}
+Otherwise there would be real $b_j\to b\ne0$ and functions $f_j$
+of Lipschitz norm one with $(I-L_{ib_j})f_j\to0$ in that norm.
+By \eqref{eq:ly} for a fixed large power their supremum norms
+stay bounded below. The identity
+\begin{equation}\label{eq:energy}
+\tfrac12\int\|f(\sigma y)-e^{-ibr(y)}U_{c(y)}f(y)\|^2\,d\nu
+=\re\int\ip{(I-L_{ib})f}{f}\,d\nu
+\end{equation}
+follows from stationarity and unitarity, with inner products linear
+in the first argument. For $f_j,b_j$ the defect on the left tends
+uniformly to zero. It is equicontinuous in norm, and balls of fixed
+radius have uniformly positive measure by compactness and full support.
+
+On a countable dense set closed under shifts and inverse branches,
+pass to a subsequence so that all inner products between all translates
+$U_g f_j(x)$ converge. The limiting positive semidefinite Gram matrix
+defines a Hilbert space by quotient and completion. Translation of the
+entries induces unitary operators with $U_{ab}=U_b U_a$.
+The common Lipschitz bound gives a limiting function $f$ on $X$,
+nonzero by using a fixed finite net. It satisfies
+$$
+f(\sigma y)=e^{-ibr(y)}U_{c(y)}f(y).
+$$
+Its norm is constant by transitivity. Two tails starting at the same
+state can be preceded by a common word of arbitrary length $k$.
+At the new tails their values differ by $O(\theta^k)$, and moving
+forward uses identical group elements. Thus the original values
+are proportional by a unit scalar, by compactness of the circle.
+The line at each state is invariant under the loop labels there,
+hence under $N$ by Lemma~\ref{lem:labels}. Connected paths show that
+all these lines coincide. The action on this line is a character $\chi$.
+
+If the coding fibers have size at most $J$, the return after $J!$
+times the length of a geometric closed orbit fixes every point of its
+coding fiber. For a closed geodesic of length $l$ and label $g$, our
+identity around the lifted orbit gives $\chi(g)^{J!}=e^{ibJ!l}$.
+The reverse geodesic gives the same equation for $g^{-1}$, since a
+character is constant on conjugacy classes. Thus $2bJ!l\in2\pi\Z$
+for every closed geodesic, contradicting nonarithmeticity.
+Uniform perturbation of \eqref{eq:L} gives the neighborhood assertion.
+\end{proof}
+
+\subsection{The matrix at small frequencies}
+
+Write $E v(x)=v$, $P f=\nu(f)$, and let
+$$
+D_Q=I-|S|^{-1}\sum_{g\in S}U_g,\quad
+\E(v)=\ip{D_Qv}{v}=\frac{1}{2|S|}\sum_{g\in S}\|U_g v-v\|^2 .
+$$
+In particular $\|(I-U_g)v\|\le C |g|_S\sqrt{\E(v)}$ for every $g$.
+
+\begin{proposition}\label{prop:block}
+On a fixed disk about zero the block operator
+$$
+\G_z=\begin{pmatrix}I-L_z&-E\\P&0\end{pmatrix}
+\quad\text{on }\mathcal B\oplus V
+$$
+has a uniformly bounded holomorphic inverse
+$\left(\begin{smallmatrix} A_z&B_z\\ C_z&M_z\end{smallmatrix}\right)$.
+For $0<|z|$ small with $\re z\ge0$ we have
+\begin{align}
+(I-L_z)^{-1}&=A_z-B_z M_z^{-1}C_z,\quad
+P(I-L_z)^{-1}E=M_z^{-1},\label{eq:schur}\\
+M_z^{-1}&=(D_Q+|z|I)^{-1/2}R_z(D_Q+|z|I)^{-1/2},
+\quad\|R_z\|_{\op}\le C.\label{eq:factor}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The block operator at zero is Fredholm of index zero by finite rank
+perturbation. If the uniform lower bound fails, take a sequence with
+$\|f\|_{\mathcal B}+\|a\|=1$, $(I-L_0)f-Ea=o_{\mathcal B}(1)$ and
+$Pf=o(1)$. Equation \eqref{eq:energy} gives
+$\sup_y\|f(\sigma y)-U_{c(y)}f(y)\|=o(1)$ since $\ip{a}{Pf}=o(1)$.
+For two tails starting at the same state, comparison using a common
+prefix of length $k$ costs at most $\theta^k[f]$ plus $2k$ times this
+supremum. Taking the limit along the sequence and then letting $k$
+increase gives vanishing oscillation within states.
+A representative value at a state is now moved by $o(1)$ by each
+fixed loop label and hence by each generator, by Lemma~\ref{lem:labels}.
+Using fixed connecting paths, the oscillation over all states tends
+to zero as well. This argument uses only a bound on $[f]$ and the
+uniform defect estimate. Since $Pf=o(1)$ we have $f=o(1)$ uniformly,
+then $a=o(1)$. Now $f-L_0^k f=o_{\mathcal B}(1)$ for fixed $k$.
+Taking $k$ large in \eqref{eq:ly} contradicts the normalization.
+This proves the inverse bound at zero and hence on a uniform disk.
+The block equations give \eqref{eq:schur} once $M_z$ is invertible.
+
+We use the following two bounds on the outer blocks.
+\begin{align}
+\|B_0v-Ev\|_{\mathcal B}+\|M_0v\|&\ll\sqrt{\E(v)},\label{eq:B}\\
+|\ip{(C_0+P)f}{v}|&\ll\|f\|_{\mathcal B}\sqrt{\E(v)}.\label{eq:C}
+\end{align}
+For the first, $\G_0(Ev,0)-(0,v)$ is controlled by displacements under
+the finitely many edge labels. For the second, use
+$(I-L_0)A_0 f-EC_0 f=f$ and the identity
+\begin{equation}\label{eq:dual}
+\ip{P(I-L_0)u}{v}=\int\ip{u(y)}{(I-U_{c(y)}^*)v}\,d\nu(y).
+\end{equation}
+
+We next show
+\begin{equation}\label{eq:form}
+c\E(v)\le\re\ip{M_0v}{v},\quad |\ip{M_0v}{v}|\le C\E(v).
+\end{equation}
+For the lower bound take $f=B_0v$ in \eqref{eq:energy}. Then
+$(I-L_0)f=EM_0v$ and $Pf=v$. If the lower bound fails, normalize
+$\E(v)=1$ with the squared defect tending to zero in integral.
+The functions $f-Ev$ have bounded Lipschitz norm by \eqref{eq:B}.
+The remaining part of the defect is locally constant and uniformly
+bounded. Thus the defect tends uniformly to zero, even if $\|v\|$
+is unbounded. The oscillation argument above shows that every
+generator moves $v=Pf$ by $o(1)$, a contradiction.
+
+For the upper bound, apply \eqref{eq:dual} to $B_0v$.
+The part with $B_0v-Ev$ is $O(\E(v))$. Define
+$J(g)=\ip{(I-U_g)v}{v}$. By expanding the product,
+$$
+J(gk)=J(g)+J(k)+O_{g,k}(\E(v))
+$$
+for fixed elements, since the error pairs two displacements.
+If $b_i$ lift a basis of the free part of $N^{\ab}$ and $\chi_i$
+are the corresponding coordinate homomorphisms, then
+$J(g)=\sum_i\chi_i(g)J(b_i)+O_g(\E(v))$.
+Indeed after removing the basis powers, some fixed power of the
+remaining element is a product of commutators, each contributing
+$O_g(\E(v))$. Lemma~\ref{lem:labels} now gives
+$\nu(J(c))=O(\E(v))$. This proves \eqref{eq:form}.
+
+Differentiate $(I-L_z)B_z=EM_z$, apply $P$ and pair with $v$.
+The term involving $B'_0$ is bounded by
+$C\|v\|\sqrt{\E(v)}$ by \eqref{eq:dual}. In $-PL'_0B_0v$
+replace $B_0v$ by $Ev$ using \eqref{eq:B}, then replace $U_{c(y)}v$
+by $v$, at the same cost after pairing. Hence
+$$
+\ip{M'_0v}{v}=\ell\|v\|^2+O(\|v\|\sqrt{\E(v)}).
+$$
+By \eqref{eq:form}, $\ip{M_0v}{v}$ lies in a fixed right sector of
+half-angle less than $\pi/2$. Adding $\ell z\|v\|^2$ for $\re z\ge0$
+gives modulus at least $c'(\E(v)+|z|\|v\|^2)$. The error
+$O(|z|\|v\|\sqrt{\E(v)}+|z|^2\|v\|^2)$ is absorbed for small $|z|$.
+Testing on $(D_Q+|z|I)^{-1/2}v$ and inverting in finite dimension
+gives \eqref{eq:factor}.
+\end{proof}
+
+\section{A local renewal theorem with tails}\label{sec:renewal}
+
+\subsection{Normalized traces}
+
+For a nonnegative Schwartz function $K$ with integral one and
+$\widehat K\in C_c^\infty(\R)$, where
+$\widehat K(b)=\int e^{-ibt}K(t)\,dt$, define
+\begin{equation}\label{eq:R}
+\RR_T(n)=\sum_{j\ge0}\int K(T-r_j(y))e^{1-r_j(y)/T}
+\unit_{\{c_j(y)=n\}}\,d\nu(y)
+\quad(T\ge1).
+\end{equation}
+We also use $\RR_T^{a,b_0}$ with the additional weight
+$a(y)b_0(\sigma^j y)$ for fixed Lipschitz functions on $X$.
+The total mass of \eqref{eq:R} is bounded since successive times
+are separated by $r_-$. The damping places the inversion line at
+positive real part.
+
+\begin{proposition}\label{prop:trace}
+With constants independent of $n,g\in N$,
+\begin{align}
+|\RR_T(n)|+T|\partial_T\RR_T(n)|&\ll T^{-d/2},\label{eq:time}\\
+|\RR_T(ng)-\RR_T(n)|+|\RR_T(gn)-\RR_T(n)|
+&\ll |g|_S T^{-(d+1)/2},\label{eq:space}\\
+\RR_T^{a,b_0}(n)&=\nu(a)\nu(b_0)\RR_T(n)+O(T^{-(d+1)/2}).
+\label{eq:test}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Take finite quotients $Q$ with decreasing kernels of trivial intersection
+by residual finiteness \cite{Gru}. Use the normalized trace
+$\tr_Q=|Q|^{-1}\operatorname{Tr}$. For $0<u\le1$ and $\beta>d/2$ we have
+\begin{equation}\label{eq:mom}
+\lim_Q\tr_Q(D_Q+uI)^{-\beta}\ll_\beta u^{d/2-\beta}.
+\end{equation}
+Indeed for fixed $u$ polynomial approximation on $[0,2]$ identifies
+the limit with the diagonal entry at $1$ of $(D_N+uI)^{-\beta}$ on
+$\ell^2(N)$, since polynomials involve finitely many words.
+Let $J$ be the spectral projection of $D_N$ onto $[0,x]$ for
+$0<x\le1$, and $v=Je_1$. Then
+$\E(v)\le x\|v\|^2$ and $\|v\|^2=\ip{v}{e_1}$.
+The projection commutes with left translations $\lambda(g)$, and
+$v(g^{-1})=\overline{v(g)}$ by self-adjointness. In particular
+$\|(\lambda(g)-I)v\|=\|(U_{g^{-1}}-I)v\|$.
+On a word ball of radius $c x^{-1/2}$ with $c$ small, we obtain
+$$
+\re\ip{v}{e_g}=\re\ip{v}{\lambda(g)v}\ge\|v\|^2/2 .
+$$
+Summing squares over the ball gives $\|v\|^2\ll x^{d/2}$.
+Summation over $[0,u]$ and dyadic intervals above $u$ proves
+\eqref{eq:mom}, including the case $d=0$.
+
+Let $E_a v=av$, $P_{b_0}f=\nu(b_0 f)$. For $z=1/T+ib$ we have
+\begin{equation}\label{eq:fourier}
+\sum_{n\in N}\RR_T^{a,b_0}(n)U_n=
+\frac1{2\pi}\int e^{1+ibT}\widehat K(b)
+P_{b_0}(I-L_z)^{-1}E_a\,db.
+\end{equation}
+For $\re z>0$ the Neumann series converges on Lipschitz functions,
+by the branch comparison in \eqref{eq:ly} with an extra factor
+$e^{-jr_-\re z}$. Each iterate uses $U_{c_j(y)}$ since the action
+on point masses is by right multiplication. Fourier inversion proves
+the identity. At each fixed $T$ the coefficients on the quotients
+converge to the corresponding coefficients on $N$, also for one
+time derivative. This follows from absolute summability and eventual
+separation of every finite list of elements.
+
+All matrices in \eqref{eq:fourier} commute with left translations,
+as do the blocks of $\G_z^{-1}$ in the fiber variable.
+The coefficient of such a matrix $B$ at $g\in Q$ is
+$\tr_Q(U_g^*B)$ and has modulus at most $\tr_Q|B|$.
+This gives a bound on each entry without a factor $|Q|$.
+
+Use a fixed smooth cutoff equal to one near frequency zero and supported
+in the disk of Proposition~\ref{prop:block} for large $T$.
+Off that cutoff, Lemma~\ref{lem:frequency} and integration by parts
+give $O_p(T^{-p})$ for any fixed positive integer $p$.
+In the disk, \eqref{eq:schur} leaves, apart from a uniformly bounded
+holomorphic term, products
+$$
+B(z)=U(z)M_z^{-1}W(z)
+$$
+with uniformly bounded holomorphic outer matrices on a fixed disk.
+Write $S_z=D_Q+|z|I$. Integrate by parts $p>d/2+3$ times against
+$e^{ibT}$, keeping the cutoff fixed. The differentiated products
+have at most $p+1$ inverse factors, separated by bounded matrices.
+After differentiation insert \eqref{eq:factor}. With $k$ inverse
+factors the normalized trace norm is at most $C_p\tr_Q S_z^{-k}$
+by Schatten H\"older with exponent $2k$ on each of $2k$ square roots.
+For $k=0$ use the operator norm. Since $S_z\le3I$ one can increase
+$k$ to $p+1$ at fixed cost.
+
+If either $\|U(z)v\|\ll\|S_z^{1/2}v\|$ or
+$\|W(z)^*v\|\ll\|S_z^{1/2}v\|$, then for $k=p+1$ neither outer
+matrix has been differentiated. We may absorb the adjacent root
+and use exponent $2p+1$ on the remaining roots. All terms with
+$k\le p$ also satisfy the resulting bound $C_p\tr_Q S_z^{-p-1/2}$.
+At fixed $T$ one can pass to the limit in these integrated bounds
+since $|z|\ge1/T$. By \eqref{eq:mom} the bound on each coefficient is
+$$
+C_p T^{-p}\int_{|b|\le c}(T^{-1}+|b|)^{d/2-p-1+\xi}\,db
+\ll T^{-d/2-\xi},
+$$
+with $\xi=0$ in general and $\xi=1/2$ after absorption.
+For $a=b_0=1$ the matrix in \eqref{eq:fourier} is $M_z^{-1}$.
+An outer factor $U_g-I$ for a generator gives \eqref{eq:space}
+by telescoping on either side. For \eqref{eq:test}, use
+\eqref{eq:B} and \eqref{eq:C} to get
+$$
+\|(P_{b_0}B_z-\nu(b_0)I)v\|
++\|(-C_z E_a-\nu(a)I)^*v\|\ll\|S_z^{1/2}v\|.
+$$
+The perturbations from zero cost $O(|z|)\|v\|$. Change one outer
+factor at a time in \eqref{eq:schur}.
+
+Finally a $T$-derivative of the phase contributes $ib$. It gives
+one power of $|z|$, or one fewer inverse when differentiated in $b$.
+Differentiating the real part $1/T$ yields $-T^{-2}$ with at most
+$p+2$ inverses. The same integral yields $O(T^{-d/2-1})$ in both cases.
+For bounded $T$ use \eqref{eq:R} directly.
+\end{proof}
+
+\subsection{The weak limit}\label{sec:diffusion}
+
+\begin{lemma}\label{lem:weak}
+Under $\nu$ the laws of $x_{\sqrt j}(c_j)$ converge weakly to a
+probability $\omega_1$ on $G_\infty$. Its dilates
+$\omega_u=(\Del_{\sqrt u})_*\omega_1$ form a convolution semigroup.
+They are the images under inversion of the time $u$ laws of a
+left invariant diffusion with nondegenerate horizontal covariance
+and a possible second-layer drift.
+\end{lemma}
+
+\begin{proof}
+There is nothing to prove for $d=0$. Take the stationary reverse
+chain $y_0,y_1,\ldots$ on $X$ with kernel $P_0$. In $j$ steps its
+joint law is that of $(\sigma^j y,\ldots,y)$ for $y$ of law $\nu$.
+Right multiplication by the successive increments
+$\overline{c(y_i)}^{-1}$, $1\le i\le j$, gives the law of
+$\overline{c_j}^{-1}$.
+
+Write $\xi(y)=\log\overline{c(y)}^{-1}$ and denote its first two
+components by $v(y),w(y)$, taking $w=0$ in step one.
+Then $\nu(v)=0$ by Lemma~\ref{lem:labels}.
+Use the symbol $\PP_\epsilon$ for the transition operator taking
+$(x,z)$ to $(y,z*_\epsilon\Del_\epsilon\xi(y))$ with the indicated
+preimage probabilities. For $v\in\g$ write $X_v^{(\epsilon)}$
+for the left invariant field in the deformed product with value $v$
+at zero. Write $X_v=X_v^{(0)}$ and
+$Y_v=\partial_\epsilon X_v^{(\epsilon)}|_{\epsilon=0}$.
+For a Schwartz test $f$ on $\g$, Taylor expansion gives
+$$
+f(z*_\epsilon\Del_\epsilon\xi)
+= f(z)+\epsilon X_v f(z)+
+\epsilon^2(X_w+\tfrac12 X_v^2+Y_v)f(z)+O_f(\epsilon^3).
+$$
+Indeed $t\Del_\epsilon\xi$ is a one-parameter subgroup in this law.
+The expansion follows by differentiating in its time and then in
+the deformation parameter. The field $Y_v$ is linear in $v$ and
+its expectation vanishes.
+
+Solve $(I-P_0)a=P_0v$ with zero mean using the scalar spectral gap.
+In a basis of $V_1$ let $X_i$ be the associated fields. Set
+$f_1(x,z)=\sum_i a_i(x) X_i f(z)$. The first-order term in
+$(\PP_\epsilon-I)(f+\epsilon f_1)$ vanishes and the second is
+$$
+H_f=P_0\left[(X_w+\tfrac12 X_v^2+Y_v)f+
+\sum_{i,k}v_i a_k X_i X_k f\right],
+$$
+where $P_0$ acts on the symbolic variable. Let $f_2$ solve
+$(I-P_0)f_2=H_f-\nu(H_f)$ with zero mean. This requires finitely
+many equations for Lipschitz coefficients. Thus
+$J_\epsilon f=f+\epsilon f_1+\epsilon^2 f_2$ satisfies
+$$
+(\PP_\epsilon-I)J_\epsilon f
+=\epsilon^2\A f+O_f(\epsilon^3),\quad
+\A f=\nu(H_f)=\tfrac12\sum_{i,k}\mathsf C_{ik}X_i X_k f+X_b f ,
+$$
+where the antisymmetric coefficients give brackets and hence
+contribute to $b\in V_2$ (zero in step one). The matrix
+$\mathsf C=\nu(vv^t+va^t+av^t)$ is the covariance of
+$v(y_1)+a(y_1)-a(y_0)$, since the conditional mean of
+$v(y_1)+a(y_1)$ given $y_0$ is $a(y_0)$. If the variance vanishes
+in a direction, the corresponding horizontal functional on the
+labels is a coboundary by continuity and full support. Its loop
+sums vanish, contrary to Lemma~\ref{lem:labels} unless the functional
+is zero.
+
+Let $Z_u$ be the diffusion from zero given by the Stratonovich
+equation with these horizontal fields, Brownian covariance $\mathsf C$
+and drift $X_b$. Its exponential coordinate equations are triangular.
+All coefficients at each layer, including the It\^o correction,
+are polynomials in lower layers. Successive stochastic integration
+and martingale moment inequalities give nonexplosion and moments of
+every order bounded on finite time intervals. The operators
+$S_u f(z)=\bE f(z*_0 Z_u)$ form the semigroup with generator $\A$.
+Brownian scaling and the degrees of the fields show that $Z_u$
+has the law of $\Del_{\sqrt u}Z_1$.
+
+For $f\in C_c^\infty$, all fixed Schwartz seminorms of $S_u f$
+are uniformly bounded on $0\le u\le2$. Differentiation introduces
+polynomials in $z,Z_u$, and when the integrand is nonzero we can
+write $z$ as a point of a compact set multiplied by $-Z_u$.
+The moment bounds therefore suffice. In the Taylor expansion above,
+the translated point has derivatives in $\epsilon$ of polynomial
+growth in $z$, and the reverse translation recovers $z$ polynomially
+with bounded coefficients. Thus the expansion and the corrector
+calculation are uniform for $S_u f$. It\^o's formula twice and the
+semigroup law give $S_{u+\epsilon^2} f=S_u f+\epsilon^2\A S_u f+
+O_f(\epsilon^4)$ in the required seminorms, using the same bounds
+for $S_u\A^k f$, $k=1,2$. Consequently
+$$
+\|\PP_\epsilon J_\epsilon S_u f-J_\epsilon S_{u+\epsilon^2} f\|_\infty
+\ll_f\epsilon^3\quad(0\le u\le1).
+$$
+Take $\epsilon=j^{-1/2}$. Telescoping $j$ times using the supremum
+contraction gives $\PP_\epsilon^j f=S_1f+O_f(\epsilon)$.
+At $z=0$ this gives vague convergence to a probability and hence
+weak convergence. Inversion gives the required law. The time laws
+of one convolution semigroup commute with each other, so their
+inverses again form a convolution semigroup.
+\end{proof}
+
+\subsection{Spatial tails}
+
+\begin{lemma}\label{lem:tail}
+For fixed $B>0$, uniformly in $T\ge1$ and $n\in N$,
+\begin{equation}\label{eq:tail}
+\sum_{j\ge0}\nu\{c_j=n,\ |r_j-T|\le B\}
+\ll_B T^{-d/2}\exp(-c_B|n|_S^2/T)
+\end{equation}
+for some $c_B>0$.
+\end{lemma}
+
+\begin{proof}
+A choice of $K$ positive on $[-B,B]$ in \eqref{eq:R} and
+\eqref{eq:time} gives the bound without the exponential, which suffices
+for finite $N$. For infinite $N$ we also need
+\begin{equation}\label{eq:max}
+\nu\{\max_{j\le k}|c_j|_S\ge R\}\ll\exp(-c R^2/k)\quad(k\ge1).
+\end{equation}
+For the reverse chain of Lemma~\ref{lem:weak} define
+$$
+G_0=1,\quad G_i=\overline{c(y_1)}^{-1}\cdots\overline{c(y_i)}^{-1}
+\quad (i\ge1).
+$$
+Since $\sigma y_i=y_{i-1}$,
+$G_k^{-1}G_{k-j}=\overline{c_j(y_k)}$ simultaneously for $0\le j\le k$.
+Here $y_k$ has law $\nu$.
+Work with $\widetilde G_i=G_i\exp(a(y_i))$, which moves each product
+by a bounded right factor in the completion. Its right increments
+have bounded coordinates in every layer. Their first coordinates
+are $v(y_i)+a(y_i)-a(y_{i-1})$, martingale differences.
+
+Stop at the first time the homogeneous size of $\log\widetilde G_i$
+reaches $L$, with $L\ge C\sqrt k$. Before the crossing, each component
+of weight $l$ has size at most $L^l$.
+By the product polynomial each stopped increment of a coordinate
+of weight $j$ is a martingale difference bounded by $C_1 L^{j-1}$
+plus an error bounded by $C_1 L^{j-2}$, absent for $j=1$.
+Indeed the terms linear in the new horizontal coordinate have
+coefficients depending on the past of weight at most $j-1$.
+Every remaining term has new weight at least two. The indicator
+that a step up to and including the crossing is taken is predictable.
+For $C$ large, the initial value and the total error in each coordinate
+are at most $L^j/2$. For a crossing in a coordinate of weight $j$, the martingale part must
+therefore reach $L^j/2$ in modulus. The maximal Azuma--Hoeffding inequality
+bounds this probability by
+$$
+2\exp\left(-\frac{(L^j/2)^2}{2k C_1^2 L^{2j-2}}\right)
+=2\exp\left(-\frac{L^2}{8kC_1^2}\right).
+$$
+Summing over the finitely many coordinates bounds the crossing probability by
+$C_2 e^{-c_2 L^2/k}$.
+
+Multiplication by the inverse correction changes a bound $L$ to
+$O(1+L)$ by the same polynomial. Now use \eqref{eq:length} and the
+triangle inequality for $G_k^{-1}G_{k-j}$, enlarging constants for
+small $R$, to get \eqref{eq:max}.
+
+For the sum over all labels of length at least $R$ in a fixed time
+window, \eqref{eq:max} gives $O_B(e^{-cR^2/T})$.
+Indeed there are only a bounded number of hits per trajectory and
+$j\ll_B T$. To retain also the local factor $T^{-d/2}$, cut a word
+at the first return time at least $T/2$. When $T$ is large both
+pieces have times within a fixed distance of $T/2$. The product
+is $n=n_1 n_2$, so at least one piece has length at least $|n|_S/2$
+in the word metric.
+
+For clarity, a piece of $l$ steps is specified by $l+1$ symbols,
+including its last state, so its group product is fixed.
+The oscillation of $r_l$ on the cylinder is bounded by a constant.
+Enlarge the two time windows by this constant. By the Gibbs bounds,
+the probability of the concatenation of two cylinders sharing one
+state is at most a constant times the product of their probabilities.
+Indeed the two roof sums add and the extra state has bounded roof.
+We may now drop the first crossing condition and sum over both lengths.
+For a long first label, the first piece uses the summed tail bound,
+and the second uses the local bound without the exponential at the
+prescribed label $n_1^{-1}n$. For a long second label use the tail
+there and prescribe $n n_2^{-1}$ for the first. This proves
+\eqref{eq:tail}, with bounded $T$ covered by adjusting the constants.
+\end{proof}
+
+\subsection{Identification of the pointwise limit}
+
+For $K\in C_c(\R)$ and fixed Lipschitz functions $a,b_0$ define
+$$
+U_T(n)=\sum_{j\ge0}\int a(y)b_0(\sigma^j y)
+K(T-r_j(y))\unit_{\{c_j(y)=n\}}\,d\nu(y).
+$$
+
+\begin{proposition}\label{prop:renewal}
+The law $\omega_{1/\ell}$ has a continuous density $q$ with $q(0)>0$.
+For each fixed $L>0$,
+\begin{equation}\label{eq:asym}
+\sup_{n\in N}(1+|n|_S/\sqrt T)^L
+\left|T^{d/2}U_T(n)-
+\frac{\nu(a)\nu(b_0)}{\ell|F|}q(x_{\sqrt T}(n))\int_\R K\right|
+\longrightarrow0 .
+\end{equation}
+In fact $q(x)\ll\exp(-c\wt{x}^2)$.
+\end{proposition}
+
+\begin{proof}
+Use first the damped kernel \eqref{eq:R} of integral-one smoothing
+with unit tests. For $\phi\in C_c((0,\infty))$ and
+$\psi\in C_c(G_\infty)$ we have
+\begin{equation}\label{eq:weakwindow}
+\int\phi(u)\sum_{n\in N}\psi(x_{\sqrt T}(n))\RR_{uT}(n)\,du
+\ \longrightarrow\
+\ell^{-1}\int\phi(u)\int\psi\,d\omega_{u/\ell}\,du .
+\end{equation}
+Terms outside $cT\le j\le CT$ are negligible by the roof bounds
+and Schwartz decay. For the others set $v=uT-r_j$ in the integral.
+The weight is
+$$
+T^{-1}\phi((v+r_j)/T)e^{1-r_j/(v+r_j)}K(v),\quad v>-r_j .
+$$
+On bounded $v$-intervals we may replace it by $T^{-1}\phi(r_j/T)K(v)$
+with error $o(T^{-1})$ uniformly in $y,j$, and the tails are bounded
+in integral by $C T^{-1}$ times the tail integral of $K$.
+Since $r_j/j\to\ell$ in $L^1$, we may replace $\phi(r_j/T)$ by
+$\phi(j\ell/T)$ with $o(1)$ total error, without any independence
+assumption. Apply Lemma~\ref{lem:weak} and take Riemann sums.
+The convergence against tests dilated by $\sqrt{j/T}$ is uniform
+in the indicated compact positive range by tightness and uniform
+continuity.
+
+On compact sets of $(u,x)$ with $u>0$, the functions on the scaled
+lattice given by $T^{d/2}\RR_{uT}(n)$ are bounded and asymptotically
+equicontinuous by \eqref{eq:time} and \eqref{eq:space}.
+Indeed the $u$ derivatives are bounded and, for $x=x_{\sqrt T}(n)$
+and $x'=x_{\sqrt T}(n')$, the oscillation is at most
+$$
+C\left(T^{-1/2}+\wt{(-x)*_{1/\sqrt T} x'}\right)
+$$
+by \eqref{eq:length}. In each finite fiber of $N\to\Lambda$ one can
+therefore use any representative. Products converge uniformly on
+compact sets. By the density of the scaled lattices, a diagonal
+argument on finite nets gives a locally uniform subsequential limit
+$R(u,x)$ along a subsequence of every sequence of times.
+Comparing \eqref{eq:weakwindow} with \eqref{eq:volume} yields
+$|F|R(u,x)\,dx=\ell^{-1}d\omega_{u/\ell}(x)$ for every $u>0$,
+using weak continuity in $u$. This identifies every subsequential
+limit, gives a bounded continuous density, and proves the unweighted
+approximation on compact scaled sets for \eqref{eq:R}.
+
+Equation \eqref{eq:test} gives the corresponding result with the two
+test factors. The bounded-frequency calculation is linear and applies
+to any Schwartz $K$ with smooth compactly supported Fourier transform,
+including those of integral zero. For the latter, \eqref{eq:weakwindow}
+has limit zero and the same compactness argument applies.
+We can remove the damping since
+$|1-e^{1-r_j/T}|\le e|T-r_j|/T$. On $|r_j-T|\le T/2$ sum over unit
+windows using \eqref{eq:tail}, and use Schwartz decay and the bound on
+the number of hits per unit window elsewhere. This costs
+$O(T^{-1-d/2})$. The same bounds without the extra factor show that
+the normalized renewal functional is uniformly bounded by a fixed
+Schwartz seminorm of $K$. Fourier cutoff and then uniform approximation
+within a fixed compact interval prove the approximation for $C_c$
+kernels on compact scaled sets. Apply \eqref{eq:tail} to a nonnegative
+compact kernel of integral one and approximate each $x$ by scaled
+lattice points to get the Gaussian bound on $q$. Together with
+\eqref{eq:tail} and \eqref{eq:length} this gives \eqref{eq:asym}.
+
+For positivity we verify symmetry using time reversal. On the unit
+tangent cover let $m$ be the local lift of the Bowen--Margulis
+probability. For compactly supported continuous $f,g$ and
+$f_n(x)=f(n^{-1}x)$ we have
+\begin{equation}\label{eq:mix}
+T^{d/2}\int f_n(\varphi_T x)g(x)\,dm(x)
+=|F|^{-1}q(x_{\sqrt T}(n))m(f)m(g)+o(1)
+\end{equation}
+uniformly on compact scaled sets. Here are details of the passage.
+On the two-sided coding let
+$\zeta(y,k,u)=(\sigma y,kc(y),u-r(y))$ and periodize compactly
+supported functions by summing over the iterates of $\zeta$.
+Any continuous compactly supported suspension test has this form.
+Multiply its lift by a compact time cutoff positive on $[0,r_+]$,
+divided by the periodization of that cutoff. Only finitely many
+sheet labels occur in the resulting bounded window. The geometric
+coding on the cover is proper since there are only finitely many
+relatively compact lifted rectangles up to deck translation.
+
+Approximate the unperiodized tests by sums of products of cylinder
+indicators, sheet indicators and continuous functions of time with
+compact support. Composing each such test with a sufficiently large
+positive power of $\zeta$ preserves periodization and makes it depend
+only on the future. The resulting time shifts depend on the tail.
+After fixing the finitely many possible sheets, approximate again,
+now by future cylinders times time functions, using uniform
+continuity in a fixed compact window.
+
+For an output test $b_0(y)B(u)$ on sheet $k_1$ and input $a(y)A(u)$
+on sheet $k_0$, unfolding gives, for $T$ large, exactly
+$\ell^{-1}U_T(k_0^{-1} n k_1)$ with
+$K(v)=\int A(u)B(u+v)\,du$. Negative return numbers cannot meet
+the time supports. The two suspension integrals are
+$\ell^{-1}\nu(a)\int A$ and $\ell^{-1}\nu(b_0)\int B$.
+Fixed translations on either side of $n$ move its scaled coordinate
+by $o(1)$ on compact sets. Thus \eqref{eq:asym} proves \eqref{eq:mix}.
+At each approximation the errors are bounded by the uniform error
+times a fixed positive envelope supported on finitely many sheets
+and a bounded time interval. This envelope can be chosen constant
+in the symbolic variable. Its periodized correlations are
+$O(T^{-d/2})$ by the product calculation. This justifies both
+approximations, taking the second limit first.
+
+Take $f=g$ nonnegative, of positive integral and invariant under
+the direction flip. The measure-preserving substitution
+$x\mapsto n^{-1}\iota\varphi_T x$ and
+$\varphi_T\iota\varphi_T=\iota$ interchange the tests in
+\eqref{eq:mix} with $n$ replaced by $n^{-1}$. Therefore $q(x)=q(-x)$.
+All $\omega_u$ have symmetric continuous bounded densities $q_u$
+by scaling. The semigroup identity gives
+$$
+q(0)=\int q_{1/(2\ell)}(x)^2\,dx>0 .
+$$
+The laws of the diffusion in Lemma~\ref{lem:weak} itself are now
+symmetric. Its generator is symmetric on compactly supported smooth
+tests. The second-order part is symmetric by unimodularity and the
+drift field is skew-symmetric, so the second-layer drift vanishes.
+\end{proof}
+
+\section{From returns to prime geodesics}\label{sec:counting}
+
+\subsection{Closing words with a prescribed label}
+
+Define a sum over periodic points of the shift by
+$$
+B_T(n,K)=\sum_{l\ge1}\ \sum_{\substack{\sigma^l z=z\\ c_l(z)=n}}
+e^{-h r_l(z)}r(z)K(T-r_l(z)).
+$$
+It is important here to keep the weight $r(z)$ until we have summed
+over a conjugacy class.
+
+\begin{lemma}\label{lem:period}
+For $K\in C_c(\R)$ and every fixed $L>0$,
+$$
+\sup_{n\in N}(1+|n|_S/\sqrt T)^L
+\left|T^{d/2}B_T(n,K)-\frac{q(x_{\sqrt T}(n))}{|F|}\int K\right|
+\longrightarrow0 .
+$$
+\end{lemma}
+
+\begin{proof}
+First take $K$ Lipschitz. Fix a cylinder length $k\ge1$. In
+Proposition~\ref{prop:renewal} take $a=r\unit_D$ and $b_0=\unit_D$
+for each cylinder $D$ of length $k$, divide by $\nu(D)$ and sum.
+The main terms add to the stated expression because
+$\sum_D\nu(r\unit_D)=\ell$. By the preimage formula, the unnormalized
+left side before comparison with $B_T$ is
+$$
+\sum_D\frac{1}{\nu(D)}
+\int_D\sum_{l\ge1}\ \sum_{\substack{\sigma^l y=x,\ y\in D\\c_l(y)=n}}
+p_l(y)r(y)K(T-r_l(y))\,d\nu(x)
+$$
+when $T$ is large. Every contributing $l$ then exceeds $k$.
+For each $x\in D$ the preimage $y$ is formed by appending $x$ to
+the first $l$ letters of an $l$-periodic point $z\in D$, and this
+is a bijection. They agree on at least $l+k$ letters. In particular
+$c_l(y)=c_l(z)$ and
+$$
+|r_l(y)-r_l(z)|+|\log p_l(y)-\log p_l(z)|+
+|r(y)-r(z)|\le C\theta^k .
+$$
+At a periodic point $p_l(z)=e^{-h r_l(z)}$.
+The total error in the replacement is bounded by $C_K\theta^k$
+times the displayed sum with a fixed nonnegative Lipschitz envelope
+equal to one on an enlarged time window. For this envelope,
+the upper limit after scaling and multiplication by the polynomial
+weight is bounded independently of $k$, since the main terms again
+sum exactly and $q$ has Gaussian decay. Take $T\to\infty$ first,
+then $k\to\infty$. Continuous $K$ follow by uniform approximation
+with a common compact support and a positive majorant.
+\end{proof}
+
+\subsection{The coding discrepancy with labels}
+
+\begin{lemma}\label{lem:boundary}
+For some $\eta>0$, the symbolic and geometric primitive orbits
+of length at most $T$ can be paired after deleting
+$O(e^{(h-\eta)T})$ orbits on each side. The pairing preserves
+length and the conjugacy class of the label.
+\end{lemma}
+
+\begin{proof}
+Write $\pi$ for the coding of the suspension. We first find a nonempty
+open set $W$ downstairs such that all periodic points in $W$ have
+singleton fibers. Move a point of unique coding along the flow
+so that its preimage is $[x_*,u_*]$ at an interior height.
+Take a neighborhood $U$ in which the code agrees with $x_*$ on
+$[-k,k]$ and the height differs from $u_*$ by less than $\epsilon$,
+with the whole height interval in the interior. Let
+$W=T^1M\setminus\pi(U^c)$. This is open and nonempty.
+
+If $p\in W$ is periodic, all its preimages are periodic since the
+return time of $p$ permutes a finite fiber. Suppose two are
+$[x,u],[y,v]$. Splice the past of $x$ to the future of $y$ at zero
+to form $z$. The two codes agree on the chosen window, so the splice
+is admissible. At every forward shift $j\ge0$ the distance from the
+splice to the corresponding shift of $y$ is at most $\theta^{k+j}$,
+and at every backward shift the analogous estimate holds with $x$.
+Thus all corresponding roof sums differ by $O(\theta^k)$, after
+enlarging $\theta<1$ if necessary. The image of $[z,v]$ follows
+the orbit of $p$ within uniformly small distance at all real times.
+Indeed use the same number of returns as for $y$ in positive time
+and $x$ in negative time. The residual heights lie in a fixed compact
+interval, where projection is uniformly continuous even across a
+roof, and the additional height discrepancy is at most $2\epsilon$.
+By expansivity, for $k$ large and $\epsilon$ small the projected
+point lies on the orbit of $p$. The splice is therefore periodic.
+Periodic sequences agreeing on an entire past or future are identical,
+so $x=z=y$. Taking $2\epsilon$ less than the shortest period gives
+$u=v$. This proves the assertion about $W$.
+
+A periodic orbit meeting $W$ consequently has a unique lift with the
+same minimal period. The lifted return formula gives its label up to
+conjugation. It remains to count orbits avoiding $W$ on both sides.
+Choose a finite word and a fixed height so that the corresponding
+cylinder at that height projects into $W$. This is possible by
+continuity after moving to an interior point of the inverse image.
+Every sequence projecting to an orbit avoiding $W$ omits this word.
+From any terminal state, within a fixed number $m$ of reverse steps
+the probability of placing the entire word in the new prefix is
+bounded below by some $\kappa>0$, by mixing and positivity of the
+weights. Thus the sum of $p_l$ over length $l$ prefixes omitting
+the word is at most $(1-\kappa)^{\lfloor l/m\rfloor}$, for each
+terminal tail. Choose one tail per terminal state. Bounded distortion
+of roof sums shows that for any fixed $A$ the number of such words
+admitting any extension with $|r_l-T|\le A$, summed over $l$, is
+$$
+\ll_A e^{hT}\sum_{l\ge(T-A)/r_+}(1-\kappa)^{\lfloor l/m\rfloor}
+\ll e^{(h-\eta)T}
+$$
+for some $0<\eta<h$. This bounds the omitted symbolic orbits.
+
+A geometric orbit avoiding $W$ need not lift with its minimal
+period. For lengths $u\in[T,T+\tau]$ take any lift and move to
+height zero. Choose $l$ with $r_l(x)\le u<r_{l+1}(x)$ and record
+$x_{[-B,l+B]}$ for a large fixed integer $B$. The preceding bound
+applies with an enlarged fixed window. Two orbits with the same
+record have distances in the coding at the $j$th return at most
+$\theta^{B+\min(j,l-j)}$ for $0\le j\le l$. The discrepancy of every
+partial roof sum is $O(\theta^B)$. As above the trajectories stay
+close for one period. If their lengths are $u,v$, replace time $t$
+on the second by $vt/u$ at an additional cost in time of at most
+$\tau$ over the first period. Periodicity now gives closeness on
+the whole line with this time change. Expansivity makes the orbits
+equal for $B$ large and $\tau$ small. This proves injectivity of the
+recording and gives the geometric bound as well. Summing fixed
+windows up to $T$ proves the lemma.
+\end{proof}
+
+\subsection{Summing the local limits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Write
+$$
+V_C(R)=R^\alpha(\log R)^b,\quad
+W_C(T)=T^{-d/2}V_C(\sqrt T),\quad
+L_C=|F|^{-1}\int q\,d\sigma_C .
+$$
+The integral is finite by homogeneity and Gaussian decay, and positive
+since $q(0)>0$ and $\sigma_C$ is nonzero and homogeneous.
+For $R$ large and $j\ge0$,
+$$
+\#\{n\in C:|n|_S\le2^j R\}\ll_C
+V_C(R)2^{j\alpha}(1+j)^b
+$$
+by \eqref{eq:length} and \eqref{eq:class} applied with a continuous
+upper cutoff. Thus the polynomially weighted error in
+Lemma~\ref{lem:period} is summable over $C$, taking $L>\alpha$.
+The same dyadic bound permits use of $q$ as a test in
+\eqref{eq:class} by truncation. Consequently
+$$
+\sum_{n\in C} B_T(n,K)= W_C(T)\left(L_C\int K+o(1)\right).
+$$
+
+A cyclic permutation conjugates a word product. For a symbolic
+primitive orbit of period $l_0$ and roof length $u$, the $l_0$
+choices of origin for its $j$th power contribute in total
+$u e^{-hju} K(T-ju)$ when the power label lies in $C$.
+This is where the factor $r(z)$ in $B_T$ is summed.
+The number of unmarked symbolic primitive orbits up to length $t$
+is $O((1+t)e^{ht})$. Indeed for fixed $l$ the sum of $e^{-h r_l(z)}$
+over $l$-periodic points is bounded using one continuation per
+initial state, bounded distortion and the normalized weights.
+Now sum over $l\le t/r_-$. Thus all powers with $j\ge2$ contribute
+at most a polynomial in $T$ times $e^{-hT/2}$.
+By Lemma~\ref{lem:boundary}, replacement of symbolic primitive orbits
+by geometric ones costs $O_K(T e^{-\eta T})$ on a fixed window.
+We obtain
+\begin{equation}\label{eq:window}
+\sum_{P:\,\Phi([P])=C} L(P)e^{-hL(P)}K(T-L(P))
+=W_C(T)\left(L_C\int K+o(1)\right).
+\end{equation}
+
+For fixed $B>0$ take $K(v)=e^{-hv}\unit_{[0,B]}(v)$ by continuous
+upper and lower approximations. In this window $L(P)/T\to1$ uniformly,
+so the count in $[T-B,T]$ divided by $e^{hT}W_C(T)/T$ tends to
+$L_C(1-e^{-hB})/h$. In $[T/2,T-B)$ divide into unit windows and use
+\eqref{eq:window} with a positive majorant. The ratios $W_C(u)/W_C(T)$
+are bounded for $T/2\le u\le T$, so the normalized contribution is
+$O_C(e^{-hB})$. The part below $T/2$ is negligible by the unmarked
+bound and Lemma~\ref{lem:boundary}. Letting $B\to\infty$ gives
+\eqref{eq:count}.
+\end{proof}
+
+\begin{corollary}\label{cor:center}
+Uniformly over $n\in Z(N)$,
+$$
+hT^{1+d/2}e^{-hT}\pi(T,\{n\})
+=|F|^{-1}q(x_{\sqrt T}(n))+o(1).
+$$
+\end{corollary}
+
+\begin{proof}
+For a singleton the periodic estimate is already uniform. Repeat the
+window argument with the bounded factor $|F|^{-1}q(x_{\sqrt T}(n))$
+in place of $L_C$, using the uniform bound for earlier unit windows.
+The errors in approximating the fixed discontinuous kernel are
+uniform because $q$ is bounded.
+\end{proof}
+
+\section{Arithmetic factors and examples}\label{sec:examples}
+
+\subsection{A class in the integer Heisenberg group}
+
+Use coordinates $(a_1,a_2,c)$ with product
+$(a_1,a_2,c)(u,v,w)=(a_1+u,a_2+v,c+w+a_1v)$.
+For fixed $(a_1,a_2)\ne(0,0)$ the class of $(a_1,a_2,c)$ consists
+of all $(a_1,a_2,c+mj)$, $j\in\Z$, where $m=\gcd(|a_1|,|a_2|)$.
+Indeed conjugation changes the last coordinate by $a_1v-a_2u$ up
+to sign. The logarithmic coordinates are $(a_1,a_2,c-a_1a_2/2)$
+with weights $1,1,2$. Thus $\alpha=2$, $b=0$, and the limit is
+$1/m$ times Lebesgue measure on the central axis. If $\mathsf V$
+denotes the covariance of the horizontal projection at time $1/\ell$,
+this gives
+\begin{equation}\label{eq:heis}
+\pi(T,[(a_1,a_2,c)])\sim
+\frac{e^{hT}}{hT^2}\frac{1}{2\pi m\sqrt{\det\mathsf V}} .
+\end{equation}
+Here integration of $q$ along the central axis gives the horizontal
+Gaussian density at zero, by continuity and the Gaussian bound.
+
+One can also recover the factor $1/m$ directly from abelian counting.
+Fix the nonzero horizontal vector $(a_1,a_2)$ and take the normal subgroup
+$$
+H_m=\{(x,y,z): x\in m\Z\}
+$$
+of index $m$. On $H_m$ the map $(x,y,z)\mapsto(x/m,y,z\bmod m)$ is a
+surjective homomorphism to $\Z^2\times(\Z/m\Z)$, because the cross term
+in the multiplication law is divisible by $m$. Consider the degree $m$ cover
+of $M$ corresponding to $\Phi^{-1}(H_m)$. Its geodesic flow is mixing, and
+time reversal makes its winding cycle zero. The indicated homomorphism is
+surjective also from the fundamental group of its unit tangent bundle.
+Katsuda and Sunada \cite[Theorem~1]{KS} therefore give the same leading
+term on this cover for each of the $m$ values $(a_1/m,a_2,c\bmod m)$.
+
+Each primitive orbit downstairs with this horizontal vector has $m$ primitive
+lifts of the same length. All lifts have the same residue since conjugation
+changes the last coordinate by a multiple of $m$. Primitive orbits upstairs
+projecting to proper powers below contribute only $O_m((1+T)e^{hT/2})$,
+since the primitive orbit below has length at most $T/2$ and at most $m$
+orbits lie over it. Hence all $m$ classes have equal leading terms downstairs.
+Their sum is the fixed-vector count for the abelian quotient $\Z^2$, which
+gives the factor $1/m$ in \eqref{eq:heis}.
+
+The power in this noncentral case was already discussed in
+\cite{K18,K21}. The dependence on $m$ matters in interpreting
+\cite[Proposition~1.13, (1.31)]{K25}. A common positive coefficient
+for all noncentral classes, as the last equality there would give,
+is impossible even for one fixed surjection. The horizontal vector
+$(1,0)$ gives one class and $(2,0)$ gives two. The leading counts
+summed over these respective fibers are equal by the abelian case,
+also obtained by applying Theorem~\ref{thm:count} to the projected
+quotient. In the later paper \cite[Section~7.6]{K26}, Katsuda describes
+the same arithmetic progression and explicitly leaves the noncentral count
+outside the scope of his central-class theorem.
+
+\subsection{A bound on the logarithmic exponent}
+
+\begin{proposition}\label{prop:log}
+For an infinite class with real orbit dimension $e$ we have $b\le e-1$.
+\end{proposition}
+
+\begin{proof}
+In the polynomial coordinates of Lemma~\ref{lem:coordinates} let
+$A_e(R)$ be the preimage of the box of radius $R$. The left inverse
+shows that $A_e(R)\subset[-R^M,R^M]^e$ for some fixed $M$ and large
+$R$. Given parameters $t_e,\ldots,t_2>0$, successively set
+$$
+A_{j-1}=\{x'\in\R^{j-1}:|\{x_j:(x',x_j)\in A_j\}|\ge t_j\}.
+$$
+Bars on subsets of a Euclidean space denote Lebesgue measure.
+Each family is semialgebraic, since lengths of bounded one-dimensional
+semialgebraic fibers are sums of differences of endpoints on a finite
+cell decomposition. Consequently
+$$
+L(R)=\sup_{t_e,\ldots,t_2>0} t_e\cdots t_2 |A_1|
+$$
+is semialgebraic by quantifier elimination, with $L(R)=|A_1(R)|$
+when $e=1$. It is positive for large $R$, and $L(R)\le|A_e(R)|$
+by successive integration.
+
+Conversely, at each stage split the positive lengths into dyadic
+intervals $[t,2t)$ between $R^{-B}$ and $2R^M$, allowing one
+partial interval at either end. The contribution from such an interval
+is at most $2t|A_{j-1}|$ with threshold $t$. The discarded lengths
+below $R^{-B}$ contribute at most $R^{-B}(2R^M)^{j-1}$ at that
+stage. Earlier factors are bounded by $(4R^M)^{e-j}$ and the total
+number of branches is $O((\log R)^{e-1})$. Taking $B>Me+2$ gives
+$$
+|A_e(R)|\ll(\log R)^{e-1}L(R)+O(R^{-1}).
+$$
+A positive semialgebraic function of one variable has leading term
+a positive constant times a rational power at infinity. The two
+bounds force that power to be $\alpha$, and then give $b\le e-1$
+by Lemma~\ref{lem:volume}.
+\end{proof}
+
+\subsection{Realizing fractional powers and logarithms}
+
+Let $k\ge1$ and let $\mathcal K$ be a downward closed family of subsets of
+$\{1,\ldots,k\}$ containing the empty set and all singletons.
+Let $V$ be free abelian on $e_I$, $I\in\mathcal K$.
+Define $A_i e_I=e_{I\cup\{i\}}$ if $i\notin I$ and
+$I\cup\{i\}\in\mathcal K$, and zero otherwise.
+These endomorphisms commute and have square zero. Form
+$N=V\rtimes\Z^k$ using $I_V+A_i$ as the actions of the generators.
+The real action is $\exp(\sum_i t_i A_i)$, and the indicated integer
+subgroup is a uniform lattice. The $k$ acting directions have weight
+one, and $e_I$ has weight $|I|+1$. Indeed the brackets apply the
+$A_i$ and each $e_I$ is obtained by $|I|$ brackets starting at
+$e_\varnothing$. In particular $N$ is torsion-free nilpotent and
+generated by the acting generators and $e_\varnothing$.
+It is a quotient of a closed surface group of genus $k+1$. Send the
+first generator in each commutator of the surface relation to one of
+these generators and the second to the identity.
+
+The conjugacy class of $e_\varnothing$ has coordinates in $V$ given by
+$$
+\left(\prod_{i\in I}n_i\right)_{I\in\mathcal K},
+\quad n\in\Z^k .
+$$
+The singleton coordinates recover the parameters. The stabilizer
+in the completion is the real span of $V$, so that $\omega$ in
+Section~\ref{sec:scaling} is ordinary Lebesgue measure on $\R^k$.
+Define
+$$
+\tau=\max\left\{\sum_i u_i:\ u_i\ge0,\
+\sum_{i\in I}u_i\le1\quad(I\in\mathcal K)\right\}.
+$$
+Let $b_0$ be the dimension of the maximizing face. Then
+\begin{equation}\label{eq:lp}
+\alpha=k+\tau,\quad b=b_0 .
+\end{equation}
+We recall the monomial volume argument, related to the estimates
+of Dinh Dung \cite{Dung}.
+
+By reflection use the positive orthant and take real parameters
+$t_i=R^{1+u_i}$. The inequalities defining the orbit box become
+$\sum_{i\in I}u_i\le1$, allowing negative $u_i$.
+Replacing negative coordinates by zero preserves feasibility by
+downward closure. Thus the maximizing face is unchanged.
+The Jacobian is $R^k(\log R)^k R^{\sum_i u_i}$.
+Since $u_i\le1$, any region with one $u_i<-2k$ contributes
+$O(R^{-1})$ after multiplication by the Jacobian and integration.
+Triangulate the remaining full-dimensional polytope, respecting its
+faces. A simplex missing the maximizing face is negligible.
+On a simplex meeting it in dimension $j$, the deficit from $\tau$
+is a positive linear combination of the $k-j$ barycentric coordinates
+at nonmaximizing vertices. Integration of $R^{\sum_i u_i}$ over
+this simplex gives order $R^\tau(\log R)^{-(k-j)}$. For an upper
+bound integrate over the positive orthant in those coordinates.
+For a lower bound restrict them to $[0,c/\log R]$ with $c$ small.
+Some simplex has $j=b_0$. This proves \eqref{eq:lp} by the existence
+of the power-logarithm equivalent in Lemma~\ref{lem:volume}.
+
+For the full simplex $\tau=1$ and $b=k-1=e-1$. For $k=2$ the
+constraints are $|t_1|,|t_2|\le R^2$, $|t_1t_2|\le R^3$.
+Here $d=10$. In fact $\sigma_C$ is twice Lebesgue measure on the
+$e_{\{1,2\}}$ axis. To see this, set $u=t_1/R^2$ and
+$z=t_1t_2/R^3$. The integration after division by $R^3\log R$
+is against $du\,dz/(|u|\log R)$, with the singleton coordinates
+$u,z/(Ru)$. On a fixed box and at fixed $z\ne0$, the allowed
+range $|z|/(BR)\le |u|\le B$ has logarithmic mass tending to two.
+The part where either singleton coordinate exceeds any fixed
+positive threshold in modulus has mass tending to zero.
+The mass is dominated on bounded $z$-intervals by
+$C_B(1+|\log|z||)$, so dominated convergence gives the assertion.
+In particular
+$$
+\pi(T,C)\sim\frac{e^{hT}\log T}{hT^{9/2}}
+\int_\R q(z e_{\{1,2\}})\,dz .
+$$
+
+Finally let $k=m+1$, $m\ge2$, and take all faces of size at most $m$.
+Summing the constraints of size $m$ gives $\tau\le (m+1)/m$,
+with equality only for $u_i=1/m$ for every $i$. Thus
+$\alpha=k+1+1/m$ and $b=0$. The numerator of $1+(d-\alpha)/2$
+over $2m$ is congruent to $-1$ modulo $m$. Its reduced denominator
+is at least $m$.
+
+\par\medskip
+\Needspace{3\baselineskip}
+\noindent\textbf{AI disclosure.} Codex assisted in developing, checking and writing
+the arguments in this research draft. The author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Bab} M. Babillot, On the mixing property for hyperbolic
+systems, Israel J. Math. {\bf 129} (2002), 61--76.
+
+\vspace{-0.3cm}
+\bibitem{Bow} R. Bowen, Symbolic dynamics for hyperbolic flows,
+Amer. J. Math. {\bf 95} (1973), 429--460.
+
+\vspace{-0.3cm}
+\bibitem{BLD} E. Breuillard and E. Le Donne, On the rate of convergence
+to the asymptotic cone for nilpotent groups and subFinsler geometry,
+Proc. Natl. Acad. Sci. USA {\bf 110} (2013), 19220--19226.
+
+\vspace{-0.3cm}
+\bibitem{CM} R. Cluckers and D.~J. Miller, Stability under integration
+of sums of products of real globally subanalytic functions and their
+logarithms, Duke Math. J. {\bf 156} (2011), 311--348.
+
+\vspace{-0.3cm}
+\bibitem{DE} A. Dermenjian and A. Evetts, Conjugacy class growth in
+virtually abelian groups, J. Groups Complex. Cryptol. {\bf 17}
+(2025), no.~1, Paper No. 1, 14 pp.
+
+\vspace{-0.3cm}
+\bibitem{DS} R. Dougall and R. Sharp, Anosov flows, growth rates on
+covers and group extensions of subshifts, Invent. Math. {\bf 223}
+(2021), 445--483.
+
+\vspace{-0.3cm}
+\bibitem{DScorr} R. Dougall and R. Sharp, Correction to ``Anosov flows, growth rates
+on covers and group extensions of subshifts'', Invent. Math. {\bf 236} (2024), 1505--1509.
+
+\vspace{-0.3cm}
+
+\bibitem{Dung} Dinh Dung, Number of integral points in a certain set
+and the approximation of functions of several variables, Math. Notes
+{\bf 36} (1984), 736--744.
+
+\vspace{-0.3cm}
+\bibitem{Evetts} A. Evetts, Conjugacy growth in the higher Heisenberg
+groups, Glasg. Math. J. {\bf 65} (2023), S148--S169.
+
+\vspace{-0.3cm}
+\bibitem{Gru} K.~W. Gruenberg, Residual properties of infinite soluble
+groups, Proc. London Math. Soc. (3) {\bf 7} (1957), 29--62.
+
+\vspace{-0.3cm}
+\bibitem{K18} A. Katsuda, Nilpotent groups, heat kernels and closed
+geodesics, abstract, Symposium on Stochastic Analysis, Kyoto University,
+21 November 2018, 2 pp.
+
+\vspace{-0.3cm}
+\bibitem{K21} A. Katsuda, An extension of the Bloch-Floquet theory to
+the Heisenberg group and its applications to asymptotic problems for
+heat kernels and prime closed geodesics, RIMS K\^oky\^uroku
+{\bf 2201} (2021), 59--75.
+
+\vspace{-0.3cm}
+\bibitem{K25} A. Katsuda, An extension of the Floquet-Bloch theory
+to nilpotent groups and its applications, arXiv: 2509.16848v3 (2025).
+
+\vspace{-0.3cm}
+\bibitem{K26} A. Katsuda, Heat kernel and closed geodesic asymptotics
+for nilpotent coverings, preprint, arXiv: 2607.13890v1 (2026).
+
+\vspace{-0.3cm}
+\bibitem{KS} A. Katsuda and T. Sunada, Closed orbits in homology
+classes, Inst. Hautes \'Etudes Sci. Publ. Math. {\bf 71} (1990), 5--32.
+
+\vspace{-0.3cm}
+\bibitem{PaP} J. Parkkonen and F. Paulin, On the hyperbolic orbital
+counting problem in conjugacy classes, Math. Z. {\bf 279}
+(2015), 1175--1196.
+
+\vspace{-0.3cm}
+\bibitem{PP} W. Parry and M. Pollicott, {\it Zeta functions and the
+periodic orbit structure of hyperbolic dynamics}, Ast\'erisque,
+187--188, Soci\'et\'e Math\'ematique de France, Paris, 1990.
+
+\vspace{-0.3cm}
+\bibitem{PS} R. Phillips and P. Sarnak, Geodesics in homology classes,
+Duke Math. J. {\bf 55} (1987), 287--297.
+
+\vspace{-0.3cm}
+\bibitem{Sharp} R. Sharp, A local limit theorem for closed geodesics
+and homology, Trans. Amer. Math. Soc. {\bf 356} (2004), 4897--4908.
+
+\vspace{-0.3cm}
+\bibitem{VL} W. van Limbeek, Structure of normally and finitely
+non-co-Hopfian groups, Groups Geom. Dyn. {\bf 15} (2021), 465--489.
+\end{thebibliography}
+\end{document}
